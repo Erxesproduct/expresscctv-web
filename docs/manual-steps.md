@@ -52,3 +52,24 @@ Admin entry: Sales → POS settings → selected POS → Delivery (`/sales/setti
 The website shows the existing store's published 24–72-hour delivery window, and lets customers review delivery versus pickup. It does not invent zone fees, claim pickup has been booked, or add an unknown delivery fee as zero. The subtotal is explicitly a preliminary merchandise amount.
 
 Status: manual, unperformed. Published delivery text is migrated; fees, zones, and tenant stages await approval/configuration.
+
+## [1.5] Cart-to-receipt acceptance test
+
+Customer path: storefront → product → cart → checkout → QPay → confirmation/receipt.
+
+Admin verification: Payment → Invoices (`/payment/invoices`); Sales → POS (`/sales/pos`); Mongolian → Put response (`/mongolian/put-response`).
+
+1. Complete tasks 1.1–1.4 in the actual tenant and connect the authoritative order/payment/inventory services.
+2. Record an approved test SKU, quantity, subtotal, delivery charge, tax treatment, and expected total. Use the merchant-supported test environment when available.
+3. Complete payment and confirm the order/invoice/receipt references, stock changes, and intended delivery stage. Verify receipt acceptance and reconcile all totals.
+4. Verify unpaid/expired payments do not fulfill an order, and refreshes/repeated callbacks/retries do not duplicate orders or receipts. Use supported refund/cleanup procedures while preserving audit history.
+
+Local verification: two catalog integrity tests pass. Seventeen desktop/mobile browser tests pass, with one mobile-only case excluded on desktop. Browser checks cover loaded images and overflow, search/reset, category/brand/availability filters, sorting, cart persistence/quantity/removal, variant-price gating, comparison, malformed local storage, mobile navigation, and cart-to-review behavior. The review test verifies disabled QPay, no issued receipt, unconfirmed delivery fees, and no payment/order mutations. This is not a successful paid order or fiscal receipt test.
+
+Status: blocked for live cart-to-receipt acceptance by missing erxes and merchant integration. Frontend interactions are verified.
+
+## Vercel Git connection
+
+The Vercel account rejected repository linking with: “You need to add a Login Connection to your GitHub account first.” GitHub and Vercel are published separately. Direct deployments use files from the clean committed checkout and record the GitHub head SHA as deployment metadata.
+
+Manual path: Vercel → Account Settings → Authentication → Login Connections → GitHub; then Project → Settings → Git → Connect Git Repository → `Erxesproduct/expresscctv-web`. Labels may vary with account version. This is needed for automatic future deployments on push; it does not prevent the direct preview/production deployment.

@@ -11,4 +11,7 @@ export interface Product {
   sourceUrl: string;
   description: string;
 }
-export interface CartLine { id: string; quantity: number }
+export interface CartLine {
+  id: string;
+  quantity: number;
+}

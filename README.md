@@ -10,6 +10,9 @@ npm run dev
 npm run lint
 npm run typecheck
 npm run build
+npm test
+npx playwright install chromium
+npm run test:e2e
 ```
 
 ## Catalog provenance

@@ -148,13 +148,7 @@
       "id": "926114",
       "name": "6Mp Dahua хяналтын Камерны багц",
       "price": 949000,
-      "categoryIds": [
-        282128,
-        282129,
-        333579,
-        333578,
-        333580
-      ],
+      "categoryIds": [282128, 282129, 333579, 333578, 333580],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/926114.png",
       "featured": true,
@@ -162,24 +156,15 @@
       "options": [
         {
           "title": "Камерны тоо ширхэг",
-          "values": [
-            "6Mp 3Камер",
-            "6Mp 5Камер",
-            "8Mp 3Камер",
-            "8Mp 5Камер"
-          ]
+          "values": ["6Mp 3Камер", "6Mp 5Камер", "8Mp 3Камер", "8Mp 5Камер"]
         },
         {
           "title": "Бичигч Төхөөрөмж",
-          "values": [
-            "8Ch NVR + 500Gb"
-          ]
+          "values": ["8Ch NVR + 500Gb"]
         },
         {
           "title": "Дагалдах материал",
-          "values": [
-            "6 Port POE + бусад"
-          ]
+          "values": ["6 Port POE + бусад"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/926114",
@@ -189,10 +174,7 @@
       "id": "921874",
       "name": "Skyhawk Hard Discs /500Gb - 6Tb/",
       "price": 89900,
-      "categoryIds": [
-        282132,
-        283580
-      ],
+      "categoryIds": [282132, 283580],
       "brand": "Seagate",
       "image": "/assets/921874.webp",
       "featured": false,
@@ -200,14 +182,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "500Gb",
-            "1Tb",
-            "2Tb",
-            "3Tb",
-            "4Tb",
-            "6Tb"
-          ]
+          "values": ["500Gb", "1Tb", "2Tb", "3Tb", "4Tb", "6Tb"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282132/921874",
@@ -217,10 +192,7 @@
       "id": "921834",
       "name": "Seagate Skyhawk Hard Discs /16Tb - 24Tb/",
       "price": 2180000,
-      "categoryIds": [
-        282132,
-        283580
-      ],
+      "categoryIds": [282132, 283580],
       "brand": "Seagate",
       "image": "/assets/921834.webp",
       "featured": false,
@@ -228,12 +200,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "16Tb",
-            "18Tb",
-            "20Tb",
-            "24Tb"
-          ]
+          "values": ["16Tb", "18Tb", "20Tb", "24Tb"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282132/921834",
@@ -243,10 +210,7 @@
       "id": "921321",
       "name": "Seagate Skyhawk Hard Discs /8Tbye - 14Tbyte/",
       "price": 1320000,
-      "categoryIds": [
-        282132,
-        283580
-      ],
+      "categoryIds": [282132, 283580],
       "brand": "Seagate",
       "image": "/assets/921321.webp",
       "featured": false,
@@ -254,12 +218,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "8Tb",
-            "10Tb",
-            "12Tb",
-            "14Tb"
-          ]
+          "values": ["8Tb", "10Tb", "12Tb", "14Tb"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282132/921321",
@@ -269,10 +228,7 @@
       "id": "921276",
       "name": "8MP үзүүлэлттэй Камерны багц / Onvif POE",
       "price": 640000,
-      "categoryIds": [
-        282128,
-        333580
-      ],
+      "categoryIds": [282128, 333580],
       "brand": "SEETONG",
       "image": "/assets/921276.png",
       "featured": true,
@@ -280,27 +236,15 @@
       "options": [
         {
           "title": "Камерны тоо ширхэг",
-          "values": [
-            "3",
-            "5",
-            "7",
-            "9"
-          ]
+          "values": ["3", "5", "7", "9"]
         },
         {
           "title": "Бичигч төхөөрөмж",
-          "values": [
-            "10Ch"
-          ]
+          "values": ["10Ch"]
         },
         {
           "title": "Hard Disc",
-          "values": [
-            "500Gb",
-            "2Tb",
-            "4Tb",
-            "6Tb"
-          ]
+          "values": ["500Gb", "2Tb", "4Tb", "6Tb"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/921276",
@@ -310,11 +254,7 @@
       "id": "920470",
       "name": "49, 64 Камерны Бичигч төхөөрөмж / Seetong",
       "price": 799000,
-      "categoryIds": [
-        282751,
-        333584,
-        282128
-      ],
+      "categoryIds": [282751, 333584, 282128],
       "brand": "SEETONG",
       "image": "/assets/920470.jpg",
       "featured": false,
@@ -322,10 +262,7 @@
       "options": [
         {
           "title": "Сувгийн тоо",
-          "values": [
-            "49Ch",
-            "64Ch"
-          ]
+          "values": ["49Ch", "64Ch"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282751/920470",
@@ -335,11 +272,7 @@
       "id": "919067",
       "name": "4Mp engineering Bullet Q4",
       "price": 95000,
-      "categoryIds": [
-        282128,
-        282751,
-        333583
-      ],
+      "categoryIds": [282128, 282751, 333583],
       "brand": "Express CCTV",
       "image": "/assets/919067.jpg",
       "featured": false,
@@ -376,11 +309,7 @@
       "id": "909438",
       "name": "Дотор зориулалтын өнгөт, дуутай хяналтын камер",
       "price": 75000,
-      "categoryIds": [
-        282128,
-        282751,
-        333583
-      ],
+      "categoryIds": [282128, 282751, 333583],
       "brand": "Express CCTV",
       "image": "/assets/909438.jpg",
       "featured": false,
@@ -388,11 +317,7 @@
       "options": [
         {
           "title": "Нягтаршил",
-          "values": [
-            "4MP",
-            "5MP",
-            "8MP"
-          ]
+          "values": ["4MP", "5MP", "8MP"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/909438",
@@ -402,11 +327,7 @@
       "id": "909433",
       "name": "Гадна зориулалтын өнгөт, дуутай хяналтын камер",
       "price": 80000,
-      "categoryIds": [
-        282128,
-        282751,
-        333583
-      ],
+      "categoryIds": [282128, 282751, 333583],
       "brand": "Express CCTV",
       "image": "/assets/909433.jpg",
       "featured": false,
@@ -414,11 +335,7 @@
       "options": [
         {
           "title": "Үзүүлэлт",
-          "values": [
-            "4MP",
-            "5MP",
-            "8MP"
-          ]
+          "values": ["4MP", "5MP", "8MP"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/909433",
@@ -428,10 +345,7 @@
       "id": "909415",
       "name": "4Mp Кассын зориулалттай камер /5-50mm manual/",
       "price": 229500,
-      "categoryIds": [
-        282128,
-        333583
-      ],
+      "categoryIds": [282128, 333583],
       "brand": "SEETONG",
       "image": "/assets/909415.webp",
       "featured": false,
@@ -444,11 +358,7 @@
       "id": "908031",
       "name": "10,16,32 Камерны Бичигч төхөөрөмж / Seetong",
       "price": 99500,
-      "categoryIds": [
-        282751,
-        333584,
-        282128
-      ],
+      "categoryIds": [282751, 333584, 282128],
       "brand": "SEETONG",
       "image": "/assets/908031.webp",
       "featured": false,
@@ -456,11 +366,7 @@
       "options": [
         {
           "title": "Сувгийн тоо",
-          "values": [
-            "10Ch",
-            "16Ch",
-            "32Ch"
-          ]
+          "values": ["10Ch", "16Ch", "32Ch"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282751/908031",
@@ -470,13 +376,7 @@
       "id": "907572",
       "name": "Dahua хяналтын Камерны багц",
       "price": 949000,
-      "categoryIds": [
-        282128,
-        282129,
-        333579,
-        333578,
-        333580
-      ],
+      "categoryIds": [282128, 282129, 333579, 333578, 333580],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/907572.png",
       "featured": true,
@@ -484,24 +384,15 @@
       "options": [
         {
           "title": "Камерны тоо ширхэг",
-          "values": [
-            "6Mp 3Камер",
-            "6Mp 5Камер",
-            "8Mp 3Камер",
-            "8Mp 5Камер"
-          ]
+          "values": ["6Mp 3Камер", "6Mp 5Камер", "8Mp 3Камер", "8Mp 5Камер"]
         },
         {
           "title": "Бичигч Төхөөрөмж",
-          "values": [
-            "8Ch NVR + 500Gb"
-          ]
+          "values": ["8Ch NVR + 500Gb"]
         },
         {
           "title": "Дагалдах материал",
-          "values": [
-            "6 Port POE + бусад"
-          ]
+          "values": ["6 Port POE + бусад"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/907572",
@@ -511,10 +402,7 @@
       "id": "907470",
       "name": "5MP үзүүлэлттэй Камерны багц / Onvif POE",
       "price": 490000,
-      "categoryIds": [
-        282128,
-        333580
-      ],
+      "categoryIds": [282128, 333580],
       "brand": "SEETONG",
       "image": "/assets/907470.png",
       "featured": true,
@@ -522,27 +410,15 @@
       "options": [
         {
           "title": "Камерны тоо ширхэг",
-          "values": [
-            "3",
-            "5",
-            "7",
-            "9"
-          ]
+          "values": ["3", "5", "7", "9"]
         },
         {
           "title": "Бичигч төхөөрөмж",
-          "values": [
-            "10Ch"
-          ]
+          "values": ["10Ch"]
         },
         {
           "title": "Hard Disc",
-          "values": [
-            "500Gb",
-            "2Tb",
-            "4Tb",
-            "6Tb"
-          ]
+          "values": ["500Gb", "2Tb", "4Tb", "6Tb"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/907470",
@@ -552,10 +428,7 @@
       "id": "907216",
       "name": "Mercury plastic switch /100, 1000Mbps/",
       "price": 19500,
-      "categoryIds": [
-        282132,
-        282778
-      ],
+      "categoryIds": [282132, 282778],
       "brand": "Express CCTV",
       "image": "/assets/907216.jpg",
       "featured": false,
@@ -563,18 +436,11 @@
       "options": [
         {
           "title": "Дамжуулгын хурд",
-          "values": [
-            "100Mbps",
-            "1000Mbps"
-          ]
+          "values": ["100Mbps", "1000Mbps"]
         },
         {
           "title": "Оролтын тоо",
-          "values": [
-            "5 Port",
-            "8 Port",
-            "16 Port"
-          ]
+          "values": ["5 Port", "8 Port", "16 Port"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282132/907216",
@@ -584,10 +450,7 @@
       "id": "904450",
       "name": "Metal waterproof access control",
       "price": 89500,
-      "categoryIds": [
-        331384,
-        333585
-      ],
+      "categoryIds": [331384, 333585],
       "brand": "Express CCTV",
       "image": "/assets/904450.jpg",
       "featured": false,
@@ -600,10 +463,7 @@
       "id": "845430",
       "name": "Mercury metal PoE switch /100, 1000Mbps/",
       "price": 49500,
-      "categoryIds": [
-        282132,
-        282778
-      ],
+      "categoryIds": [282132, 282778],
       "brand": "Express CCTV",
       "image": "/assets/845430.png",
       "featured": true,
@@ -611,18 +471,11 @@
       "options": [
         {
           "title": "Дамжуулгын хурд",
-          "values": [
-            "100Mbps",
-            "1Gbps"
-          ]
+          "values": ["100Mbps", "1Gbps"]
         },
         {
           "title": "Оролтын тоо",
-          "values": [
-            "6 Ports",
-            "10 Ports",
-            "16 Ports"
-          ]
+          "values": ["6 Ports", "10 Ports", "16 Ports"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282132/845430",
@@ -632,11 +485,7 @@
       "id": "840102",
       "name": "2CD1183G2-LIU, 8Mp, Vandal proof, IP67+IK08",
       "price": 339000,
-      "categoryIds": [
-        282128,
-        282752,
-        333581
-      ],
+      "categoryIds": [282128, 282752, 333581],
       "brand": "HIKVISION",
       "image": "/assets/840102.png",
       "featured": false,
@@ -649,11 +498,7 @@
       "id": "840098",
       "name": "8Mp (4K) Smart Hybrid Light fixed bullet network camera",
       "price": 319900,
-      "categoryIds": [
-        282128,
-        282752,
-        333581
-      ],
+      "categoryIds": [282128, 282752, 333581],
       "brand": "HIKVISION",
       "image": "/assets/840098.png",
       "featured": false,
@@ -666,11 +511,7 @@
       "id": "839764",
       "name": "HFW2549T-AS-IL, 5Mp, 8Mp Wizsense bullet",
       "price": 389000,
-      "categoryIds": [
-        282128,
-        282129,
-        333579
-      ],
+      "categoryIds": [282128, 282129, 333579],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/839764.webp",
       "featured": false,
@@ -678,10 +519,7 @@
       "options": [
         {
           "title": "Нягтаршил",
-          "values": [
-            "5Mp",
-            "8Mp"
-          ]
+          "values": ["5Mp", "8Mp"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/839764",
@@ -691,11 +529,7 @@
       "id": "839448",
       "name": "HDBW1439E1-A-IL / IK08/IP67, Vandal proof dome camera",
       "price": 169500,
-      "categoryIds": [
-        282128,
-        282129,
-        333579
-      ],
+      "categoryIds": [282128, 282129, 333579],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/839448.png",
       "featured": true,
@@ -703,11 +537,7 @@
       "options": [
         {
           "title": "Нягтаршил",
-          "values": [
-            "4Mp",
-            "6Mp",
-            "8Mp"
-          ]
+          "values": ["4Mp", "6Mp", "8Mp"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/839448",
@@ -717,10 +547,7 @@
       "id": "815003",
       "name": "4MP 180-degree indoor panoramic security IP camera",
       "price": 239000,
-      "categoryIds": [
-        282128,
-        282751
-      ],
+      "categoryIds": [282128, 282751],
       "brand": "Express CCTV",
       "image": "/assets/815003.png",
       "featured": false,
@@ -733,10 +560,7 @@
       "id": "814976",
       "name": "4MP 180-degree panoramic IP POE security camera",
       "price": 249000,
-      "categoryIds": [
-        282128,
-        282751
-      ],
+      "categoryIds": [282128, 282751],
       "brand": "Express CCTV",
       "image": "/assets/814976.png",
       "featured": false,
@@ -749,10 +573,7 @@
       "id": "814967",
       "name": "5MP ONVIF-compliant IP security camera",
       "price": 129000,
-      "categoryIds": [
-        282751,
-        282128
-      ],
+      "categoryIds": [282751, 282128],
       "brand": "Express CCTV",
       "image": "/assets/814967.png",
       "featured": false,
@@ -765,10 +586,7 @@
       "id": "814957",
       "name": "5MP dome security IP camera",
       "price": 119000,
-      "categoryIds": [
-        282128,
-        282751
-      ],
+      "categoryIds": [282128, 282751],
       "brand": "Express CCTV",
       "image": "/assets/814957.png",
       "featured": false,
@@ -781,10 +599,7 @@
       "id": "814955",
       "name": "6MP, 3K Outdoor network security camera",
       "price": 179000,
-      "categoryIds": [
-        282128,
-        282751
-      ],
+      "categoryIds": [282128, 282751],
       "brand": "Express CCTV",
       "image": "/assets/814955.jpg",
       "featured": false,
@@ -797,10 +612,7 @@
       "id": "814953",
       "name": "8MP, 4K, Super Starlight IP security camera",
       "price": 229000,
-      "categoryIds": [
-        282128,
-        282751
-      ],
+      "categoryIds": [282128, 282751],
       "brand": "Express CCTV",
       "image": "/assets/814953.png",
       "featured": false,
@@ -813,11 +625,7 @@
       "id": "809377",
       "name": "Cat6a Гигабит Холбогч",
       "price": 5000,
-      "categoryIds": [
-        282132,
-        282779,
-        282778
-      ],
+      "categoryIds": [282132, 282779, 282778],
       "brand": "Express CCTV",
       "image": "/assets/809377.jpg",
       "featured": false,
@@ -830,10 +638,7 @@
       "id": "808084",
       "name": "ID E311 Wireless mouse",
       "price": 30000,
-      "categoryIds": [
-        282132,
-        282778
-      ],
+      "categoryIds": [282132, 282778],
       "brand": "Express CCTV",
       "image": "/assets/808084.jpg",
       "featured": false,
@@ -846,10 +651,7 @@
       "id": "799849",
       "name": "Rj45 coupler - холбогч",
       "price": 2000,
-      "categoryIds": [
-        282132,
-        282778
-      ],
+      "categoryIds": [282132, 282778],
       "brand": "Express CCTV",
       "image": "/assets/799849.jpg",
       "featured": false,
@@ -862,11 +664,7 @@
       "id": "799666",
       "name": "RJ45, Cat6, High quality, кристал толгой 100ш",
       "price": 18900,
-      "categoryIds": [
-        282132,
-        282779,
-        282778
-      ],
+      "categoryIds": [282132, 282779, 282778],
       "brand": "Express CCTV",
       "image": "/assets/799666.jpg",
       "featured": false,
@@ -879,11 +677,7 @@
       "id": "799617",
       "name": "Cat5e RJ толгой 100ш",
       "price": 13900,
-      "categoryIds": [
-        282132,
-        282779,
-        282778
-      ],
+      "categoryIds": [282132, 282779, 282778],
       "brand": "Express CCTV",
       "image": "/assets/799617.jpg",
       "featured": false,
@@ -896,11 +690,7 @@
       "id": "799527",
       "name": "Crimping tool",
       "price": 25000,
-      "categoryIds": [
-        282779,
-        282132,
-        283686
-      ],
+      "categoryIds": [282779, 282132, 283686],
       "brand": "Express CCTV",
       "image": "/assets/799527.jpg",
       "featured": false,
@@ -913,10 +703,7 @@
       "id": "795759",
       "name": "8MP 4K CCTV Network IP POE Outdoor Security Surveillance Bullet Camera with Night Vision Audio Microphone",
       "price": 249000,
-      "categoryIds": [
-        282128,
-        282751
-      ],
+      "categoryIds": [282128, 282751],
       "brand": "Express CCTV",
       "image": "/assets/795759.jpg",
       "featured": false,
@@ -929,11 +716,7 @@
       "id": "795634",
       "name": "12MP 6K Ultra High definition Security Camera",
       "price": 749000,
-      "categoryIds": [
-        282128,
-        282751,
-        333583
-      ],
+      "categoryIds": [282128, 282751, 333583],
       "brand": "Express CCTV",
       "image": "/assets/795634.png",
       "featured": true,
@@ -941,9 +724,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "4mm"
-          ]
+          "values": ["4mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/795634",
@@ -966,12 +747,7 @@
       "id": "792097",
       "name": "Лифтний зориулалттай хяналтын камер",
       "price": 129000,
-      "categoryIds": [
-        282753,
-        282128,
-        282751,
-        333583
-      ],
+      "categoryIds": [282753, 282128, 282751, 333583],
       "brand": "Express CCTV",
       "image": "/assets/792097.png",
       "featured": false,
@@ -979,10 +755,7 @@
       "options": [
         {
           "title": "үзүүлэлт",
-          "values": [
-            "5MP",
-            "8MP"
-          ]
+          "values": ["5MP", "8MP"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282753/792097",
@@ -992,10 +765,7 @@
       "id": "792084",
       "name": "64Ch seetong NVR 4.0",
       "price": 1229000,
-      "categoryIds": [
-        282130,
-        283685
-      ],
+      "categoryIds": [282130, 283685],
       "brand": "Express CCTV",
       "image": "/assets/792084.jpg",
       "featured": false,
@@ -1008,10 +778,7 @@
       "id": "792073",
       "name": "16Ch Seetong NVR",
       "price": 169000,
-      "categoryIds": [
-        282130,
-        283685
-      ],
+      "categoryIds": [282130, 283685],
       "brand": "Express CCTV",
       "image": "/assets/792073.jpg",
       "featured": false,
@@ -1024,11 +791,7 @@
       "id": "792067",
       "name": "Indoor cat5e 0.52mm network cable",
       "price": 129000,
-      "categoryIds": [
-        283659,
-        282132,
-        282777
-      ],
+      "categoryIds": [283659, 282132, 282777],
       "brand": "Express CCTV",
       "image": "/assets/792067.jpg",
       "featured": false,
@@ -1041,11 +804,7 @@
       "id": "792064",
       "name": "Indoor cat6 0.58mm network cable",
       "price": 159000,
-      "categoryIds": [
-        283659,
-        282132,
-        282777
-      ],
+      "categoryIds": [283659, 282132, 282777],
       "brand": "Express CCTV",
       "image": "/assets/792064.jpg",
       "featured": false,
@@ -1058,11 +817,7 @@
       "id": "792060",
       "name": "Outdoor cat5E 8+2RVV",
       "price": 199000,
-      "categoryIds": [
-        283659,
-        282132,
-        282777
-      ],
+      "categoryIds": [283659, 282132, 282777],
       "brand": "Express CCTV",
       "image": "/assets/792060.jpg",
       "featured": false,
@@ -1075,11 +830,7 @@
       "id": "792058",
       "name": "Outdoor cat5E 4+2RVV",
       "price": 119000,
-      "categoryIds": [
-        283659,
-        282132,
-        282777
-      ],
+      "categoryIds": [283659, 282132, 282777],
       "brand": "Express CCTV",
       "image": "/assets/792058.jpg",
       "featured": false,
@@ -1092,11 +843,7 @@
       "id": "792037",
       "name": "Outdoor cat6a",
       "price": 179000,
-      "categoryIds": [
-        283659,
-        282132,
-        282777
-      ],
+      "categoryIds": [283659, 282132, 282777],
       "brand": "Express CCTV",
       "image": "/assets/792037.jpg",
       "featured": false,
@@ -1109,11 +856,7 @@
       "id": "792034",
       "name": "Outdoor cat5E",
       "price": 129000,
-      "categoryIds": [
-        283659,
-        282132,
-        282777
-      ],
+      "categoryIds": [283659, 282132, 282777],
       "brand": "Express CCTV",
       "image": "/assets/792034.jpg",
       "featured": false,
@@ -1126,10 +869,7 @@
       "id": "792021",
       "name": "HDW5449H-ASE-D2, 4Mp dual-lens, high-end WizMind 5 Series",
       "price": 869000,
-      "categoryIds": [
-        282128,
-        282129
-      ],
+      "categoryIds": [282128, 282129],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/792021.webp",
       "featured": false,
@@ -1142,11 +882,7 @@
       "id": "791401",
       "name": "The TP-Link TL-E501 elevator set [5.8g]",
       "price": 289000,
-      "categoryIds": [
-        283663,
-        282132,
-        282778
-      ],
+      "categoryIds": [283663, 282132, 282778],
       "brand": "TP-LINK",
       "image": "/assets/791401.jpg",
       "featured": false,
@@ -1159,11 +895,7 @@
       "id": "791386",
       "name": "TP-Link wireless bridge kit designed for elevator surveillance systems",
       "price": 229000,
-      "categoryIds": [
-        283663,
-        282132,
-        282778
-      ],
+      "categoryIds": [283663, 282132, 282778],
       "brand": "TP-LINK",
       "image": "/assets/791386.jpg",
       "featured": false,
@@ -1176,10 +908,7 @@
       "id": "791375",
       "name": "64ch NVR professional-grade WizSense series, designed for large-scale IP video surveillance systems with advanced AI capabilities.",
       "price": 3549000,
-      "categoryIds": [
-        282131,
-        282130
-      ],
+      "categoryIds": [282131, 282130],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791375.jpg",
       "featured": false,
@@ -1192,10 +921,7 @@
       "id": "791363",
       "name": "32ch high-performance WizSense NVR, designed for large-scale surveillance systems with advanced (AI) functions.",
       "price": 2199000,
-      "categoryIds": [
-        282130,
-        282131
-      ],
+      "categoryIds": [282130, 282131],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791363.jpg",
       "featured": false,
@@ -1208,10 +934,7 @@
       "id": "791352",
       "name": "16ch NVR Lite Series, designed for high-resolution 4K surveillance systems with AI capabilities",
       "price": 569000,
-      "categoryIds": [
-        282130,
-        282131
-      ],
+      "categoryIds": [282130, 282131],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791352.jpg",
       "featured": false,
@@ -1224,10 +947,7 @@
       "id": "791349",
       "name": "16ch Lite NVR that supports up to 4K resolution cameras and offers AI features like Smart Motion Detection (SMD Plus)",
       "price": 439000,
-      "categoryIds": [
-        282131,
-        282130
-      ],
+      "categoryIds": [282131, 282130],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791349.jpg",
       "featured": false,
@@ -1240,10 +960,7 @@
       "id": "791348",
       "name": "8ch, 2-HDD NVR from the Lite Series, supporting up to 12 MP resolution",
       "price": 369000,
-      "categoryIds": [
-        282131,
-        282130
-      ],
+      "categoryIds": [282131, 282130],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791348.jpg",
       "featured": false,
@@ -1256,10 +973,7 @@
       "id": "791340",
       "name": "HFW2449TL-S-PRO, 4Mp, Wizcolor, IP67",
       "price": 239000,
-      "categoryIds": [
-        282129,
-        282128
-      ],
+      "categoryIds": [282129, 282128],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791340.png",
       "featured": true,
@@ -1272,10 +986,7 @@
       "id": "791339",
       "name": "HFW2449M-AS-LED-B, 4Mp, Full-Color",
       "price": 289000,
-      "categoryIds": [
-        282129,
-        282128
-      ],
+      "categoryIds": [282129, 282128],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/791339.webp",
       "featured": false,
@@ -1288,11 +999,7 @@
       "id": "791063",
       "name": "V380pro solar-powered 4G triple lens wireless 6MP camera",
       "price": 189000,
-      "categoryIds": [
-        282756,
-        283600,
-        282128
-      ],
+      "categoryIds": [282756, 283600, 282128],
       "brand": "Express CCTV",
       "image": "/assets/791063.jpg",
       "featured": false,
@@ -1305,11 +1012,7 @@
       "id": "791062",
       "name": "4G Solar powered wireless camera",
       "price": 180000,
-      "categoryIds": [
-        282756,
-        283600,
-        282128
-      ],
+      "categoryIds": [282756, 283600, 282128],
       "brand": "Express CCTV",
       "image": "/assets/791062.jpg",
       "featured": true,
@@ -1317,12 +1020,7 @@
       "options": [
         {
           "title": "Memory",
-          "values": [
-            "None",
-            "32Gb",
-            "64Gb",
-            "128Gb"
-          ]
+          "values": ["None", "32Gb", "64Gb", "128Gb"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282756/791062",
@@ -1332,10 +1030,7 @@
       "id": "785242",
       "name": "HFW3849T1-AS-PV-S5, 8Mp, 4K, UltraHD WizSense 3 Tioc Series, IP67",
       "price": 759000,
-      "categoryIds": [
-        282129,
-        282128
-      ],
+      "categoryIds": [282129, 282128],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785242.png",
       "featured": true,
@@ -1343,9 +1038,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "2.8mm"
-          ]
+          "values": ["2.8mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282129/785242",
@@ -1355,11 +1048,7 @@
       "id": "785241",
       "name": "HDBW2831E-S-S2, 8Mp, 4K, IP67+IK10",
       "price": 289000,
-      "categoryIds": [
-        282135,
-        282129,
-        282128
-      ],
+      "categoryIds": [282135, 282129, 282128],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785241.jpg",
       "featured": false,
@@ -1367,15 +1056,11 @@
       "options": [
         {
           "title": "Өнгө",
-          "values": [
-            "хар"
-          ]
+          "values": ["хар"]
         },
         {
           "title": "Хэмжээ",
-          "values": [
-            "2.8mm"
-          ]
+          "values": ["2.8mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282135/785241",
@@ -1385,10 +1070,7 @@
       "id": "785240",
       "name": "HFW5631EP-Z5E, 6Mp, Eco-Savvy 3.0 series, 5X motorized zoom, 7-35mm Lens, ePoE",
       "price": 569000,
-      "categoryIds": [
-        282128,
-        282129
-      ],
+      "categoryIds": [282128, 282129],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785240.png",
       "featured": false,
@@ -1396,9 +1078,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "Motorized 7-35mm"
-          ]
+          "values": ["Motorized 7-35mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/785240",
@@ -1408,10 +1088,7 @@
       "id": "785239",
       "name": "HFW2831S-S-S2, 8Mp, 4K UHD Lite IR fixed-focal bullet network camera",
       "price": 339000,
-      "categoryIds": [
-        282128,
-        282129
-      ],
+      "categoryIds": [282128, 282129],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785239.png",
       "featured": false,
@@ -1419,9 +1096,7 @@
       "options": [
         {
           "title": "Өнгө",
-          "values": [
-            "3.6mm"
-          ]
+          "values": ["3.6mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/785239",
@@ -1431,10 +1106,7 @@
       "id": "785238",
       "name": "HFW2841T-AS, 8Mp WizSense network bullet camera",
       "price": 399000,
-      "categoryIds": [
-        282128,
-        282129
-      ],
+      "categoryIds": [282128, 282129],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785238.png",
       "featured": false,
@@ -1442,9 +1114,7 @@
       "options": [
         {
           "title": "Хэмжээ",
-          "values": [
-            "3.6mm"
-          ]
+          "values": ["3.6mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/785238",
@@ -1454,10 +1124,7 @@
       "id": "785237",
       "name": "HDW2841TM-S, 8MP, 4K, Turret WizSense 2 series",
       "price": 369000,
-      "categoryIds": [
-        282128,
-        282129
-      ],
+      "categoryIds": [282128, 282129],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785237.png",
       "featured": false,
@@ -1465,15 +1132,11 @@
       "options": [
         {
           "title": "Өнгө",
-          "values": [
-            "цагаан"
-          ]
+          "values": ["цагаан"]
         },
         {
           "title": "Хэмжээ",
-          "values": [
-            "2.8mm"
-          ]
+          "values": ["2.8mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282128/785237",
@@ -1483,10 +1146,7 @@
       "id": "785236",
       "name": "HDW3541EM-S-S2, 5Mp, WizSense 3 Series Night vision IR 50m",
       "price": 329000,
-      "categoryIds": [
-        282129,
-        282128
-      ],
+      "categoryIds": [282129, 282128],
       "brand": "DAHUA TECHNOLOGY",
       "image": "/assets/785236.webp",
       "featured": false,
@@ -1494,15 +1154,11 @@
       "options": [
         {
           "title": "Өнгө",
-          "values": [
-            "хар"
-          ]
+          "values": ["хар"]
         },
         {
           "title": "Хэмжээ",
-          "values": [
-            "2.8mm"
-          ]
+          "values": ["2.8mm"]
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282129/785236",

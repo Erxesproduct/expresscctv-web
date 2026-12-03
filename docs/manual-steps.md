@@ -14,3 +14,15 @@ Admin paths: Settings → Products (`/settings/products`); Settings → Products
 4. Connect an authenticated server-side catalog/inventory integration if required. Never expose an erxes key through the Vite client bundle.
 
 Status: storefront snapshot done; approved erxes import manual and unperformed.
+
+## [1.2] QPay merchant setup
+
+Admin: Payment → Payment methods → Add/Edit → QPay (`/payment/settings/methods`); Payment → Invoices (`/payment/invoices`).
+
+1. Configure the Express CCTV merchant-issued credentials in the protected tenant controls. Confirm merchant, environment, settlement account, invoice code, and supported callback settings.
+2. Associate the payment method with the intended store/POS. Implement the actual storefront integration on a server after receiving its supported contract and secure credentials: calculate totals from authoritative prices, create an invoice idempotently, validate the provider's paid state server-side, and prevent duplicate fulfillment.
+3. Verify unpaid, expired, failed, and repeated callback behavior in the supported merchant test environment. Save invoice references and results without secrets.
+
+The checkout review deliberately disables QPay and states that no order or payment is created. There is no fake QR, client-side paid switch, or embedded merchant credential.
+
+Status: manual, unperformed. GitHub/Vercel tokens do not provide merchant or erxes access.

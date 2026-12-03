@@ -6,6 +6,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import HomePage from "./pages/HomePage";
+import BrandLogo from "./components/BrandLogo";
 import AboutPage from "./pages/AboutPage";
 import ProductPage from "./pages/ProductPage";
 import ProductCard from "./components/ProductCard";
@@ -264,13 +265,7 @@ export default function App() {
             onClick={goHome}
             aria-label="Express CCTV нүүр хуудас"
           >
-            <img src="/favicon.svg" alt="" />
-            <span>
-              EXPRESS
-              <span className="brand-bottom">
-                CCTV<span className="brand-dot">.</span>
-              </span>
-            </span>
+            <BrandLogo />
           </Link>
           <form
             className="search"
@@ -581,13 +576,7 @@ export default function App() {
         <div className="footer-main container">
           <div className="footer-brand">
             <a href="/" className="brand">
-              <img src="/favicon.svg" alt="" />
-              <span>
-                EXPRESS
-                <span className="brand-bottom">
-                  CCTV<span className="brand-dot">.</span>
-                </span>
-              </span>
+              <BrandLogo />
             </a>
             <p>
               Аюулгүй орчин.

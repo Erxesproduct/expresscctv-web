@@ -118,25 +118,6 @@ select:focus-visible {
   gap: 10px;
   flex-shrink: 0;
 }
-.brand > img {
-  width: 44px;
-  height: 44px;
-}
-.brand > span {
-  font-size: 15px;
-  font-weight: 850;
-  line-height: 1.05;
-  letter-spacing: 0.8px;
-}
-.brand-bottom {
-  display: block;
-  font-size: 23px;
-  letter-spacing: 5.7px;
-}
-.brand-dot {
-  color: var(--red);
-  letter-spacing: 0;
-}
 .search {
   display: flex;
   align-items: center;
@@ -1285,17 +1266,6 @@ footer {
   gap: 35px;
   padding-bottom: 42px;
 }
-.footer-brand .brand > img {
-  width: 36px;
-  height: 36px;
-}
-.footer-brand .brand > span {
-  font-size: 12px;
-}
-.footer-brand .brand-bottom {
-  font-size: 19px;
-  letter-spacing: 4.7px;
-}
 .footer-brand p {
   font-size: 10px;
   line-height: 1.9;
@@ -2261,18 +2231,6 @@ footer {
   .brand {
     gap: 8px;
   }
-  .brand > img {
-    width: 34px;
-    height: 34px;
-  }
-  .brand > span {
-    font-size: 11px;
-    letter-spacing: 0.7px;
-  }
-  .brand-bottom {
-    font-size: 18px;
-    letter-spacing: 4.7px;
-  }
   .header-actions {
     justify-self: end;
     grid-column: 2;
@@ -2777,17 +2735,6 @@ footer {
   .footer-brand p {
     font-size: 10px;
     margin: 17px 0;
-  }
-  .footer-brand .brand > img {
-    width: 31px;
-    height: 31px;
-  }
-  .footer-brand .brand > span {
-    font-size: 10px;
-  }
-  .footer-brand .brand-bottom {
-    font-size: 16px;
-    letter-spacing: 3.9px;
   }
   .footer-status {
     font-size: 5px;

@@ -9,24 +9,32 @@ body {
     64px 64px,
     64px 64px;
 }
+.brand > .brand-logo {
+  display: block;
+  width: 140px;
+  height: auto;
+  aspect-ratio: 7 / 2;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.footer-brand .brand > .brand-logo {
+  width: 154px;
+}
+@media (max-width: 600px) {
+  .header .brand > .brand-logo {
+    width: 112px;
+  }
+  .footer-brand .brand > .brand-logo {
+    width: 126px;
+  }
+}
 .header-main {
   height: 62px;
   gap: 27px;
 }
-.header .brand > img {
-  width: 31px;
-  height: 31px;
-}
 .navigation .about-link {
   color: #343e4c;
   font-weight: 750;
-}
-.header .brand > span {
-  font-size: 10px;
-}
-.header .brand-bottom {
-  font-size: 17px;
-  letter-spacing: 3.8px;
 }
 .header .search {
   height: 36px;
@@ -957,17 +965,6 @@ body {
     grid-template-rows: 47px 34px;
     padding-bottom: 8px;
     gap: 0 10px;
-  }
-  .header .brand > img {
-    width: 28px;
-    height: 28px;
-  }
-  .header .brand > span {
-    font-size: 9px;
-  }
-  .header .brand-bottom {
-    font-size: 15px;
-    letter-spacing: 3.4px;
   }
   .header .search {
     height: 33px;

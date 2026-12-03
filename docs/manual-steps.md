@@ -39,3 +39,16 @@ Admin: Mongolian → eBarimt (`/mongolian/settings/ebarimt`); Mongolian → Put 
 The checkout states that no receipt exists; it does not fabricate a receipt number, QR, tax calculation, or successful acceptance state.
 
 Status: manual, unperformed. Merchant/tenant/receipt service configuration is absent.
+
+## [1.4] Delivery zones, fees, and order statuses
+
+Admin entry: Sales → POS settings → selected POS → Delivery (`/sales/settings/pos`). Pipeline/stage entry: Sales → Deals settings (`/sales/settings/deals`).
+
+1. Obtain approved zone boundaries, excluded addresses, fees, free-delivery thresholds, pickup availability/location, and cancellation/refund policy from Gan-Ochir.
+2. Verify actual tenant/storefront controls. The supplied erxes Delivery form exposes pipeline/stage, map field, assignees/watchers, and a product reference; it does not demonstrate a geographic zone/fee rules engine. Implement unsupported rules only after the actual backend contract and policy are supplied.
+3. Configure the approved order stages and transition rules through admin controls. Server-confirmed payment must precede fulfillment. Define the behavior for cancelled, failed, refunded, and repeated events.
+4. Test addresses inside every zone, boundaries, excluded areas, pickup, and values on both sides of fee thresholds. Record fee and stage results against the approved policy.
+
+The website shows the existing store's published 24–72-hour delivery window, and lets customers review delivery versus pickup. It does not invent zone fees, claim pickup has been booked, or add an unknown delivery fee as zero. The subtotal is explicitly a preliminary merchandise amount.
+
+Status: manual, unperformed. Published delivery text is migrated; fees, zones, and tenant stages await approval/configuration.

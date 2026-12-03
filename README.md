@@ -1,2 +1,25 @@
-# expresscctv-web
-Express CCTV storefront ? CCTV, access control, and security systems
+# Express CCTV
+
+Responsive Mongolian storefront built with React, TypeScript, Vite, Lucide icons, and locally bundled Manrope fonts. Search, category/brand filtering, price sorting, product details, comparison, and a persisted cart work without a backend.
+
+## Development
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Catalog provenance
+
+`src/data/catalog.json` is a sanitized snapshot of all 64 public products at <https://expresscctv.mn/products>. `npm run import:catalog` refreshes the snapshot and downloads the store's product images into `public/assets`. Import validates IDs and prices and fails on duplicate IDs, incomplete pagination, or missing images. It writes no erxes data and retains no public-page account/session configuration.
+
+Prices, brand names, product options, categories, and published availability come from the old website. Owner review and a supported inventory feed are required before taking orders. Configurable products link to their original variant selector instead of assigning an invented variant price. Images for home, retail, and office solution cards are illustrative Unsplash photographs; those cards do not claim completed customer projects. Contact details and the 2015 company history come from the old site's Contact and About pages.
+
+No erxes tenant, QPay merchant integration, eBarimt service, or delivery zone tariff has been supplied. Account administration and the live payment/receipt acceptance test remain manual work; see `docs/manual-steps.md`.
+
+## Deployment
+
+Vercel settings: framework **Vite**, build command **npm run build**, output directory **dist**, Node **22.x**. No secrets are needed for this read-only catalog and local cart. Never add GitHub, Vercel, merchant, or erxes credentials to frontend environment variables.

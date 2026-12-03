@@ -10,22 +10,73 @@ body {
     64px 64px;
 }
 .brand > .brand-logo {
-  display: block;
-  width: 140px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
   height: auto;
-  aspect-ratio: 7 / 2;
-  object-fit: contain;
   flex-shrink: 0;
 }
-.footer-brand .brand > .brand-logo {
-  width: 154px;
+.brand-camera {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 1px solid #d5dce2;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #191c22;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.6px;
+  line-height: 1;
+}
+.brand-wordmark strong {
+  font-size: 20px;
+  letter-spacing: 5px;
+  font-weight: 800;
+}
+.footer-brand .brand-camera {
+  width: 44px;
+  height: 44px;
+}
+.footer-brand .brand-wordmark {
+  font-size: 11px;
+}
+.footer-brand .brand-wordmark strong {
+  font-size: 22px;
 }
 @media (max-width: 600px) {
-  .header .brand > .brand-logo {
-    width: 112px;
+  .brand > .brand-logo {
+    gap: 8px;
   }
-  .footer-brand .brand > .brand-logo {
-    width: 126px;
+  .header .brand-camera {
+    width: 32px;
+    height: 32px;
+  }
+  .header .brand-wordmark {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+  .header .brand-wordmark strong {
+    font-size: 16px;
+    letter-spacing: 4px;
+  }
+  .footer-brand .brand-camera {
+    width: 36px;
+    height: 36px;
+  }
+  .footer-brand .brand-wordmark {
+    font-size: 9px;
+  }
+  .footer-brand .brand-wordmark strong {
+    font-size: 17px;
+    letter-spacing: 4px;
   }
 }
 .header-main {

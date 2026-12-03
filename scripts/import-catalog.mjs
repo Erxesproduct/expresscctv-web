@@ -41,7 +41,7 @@ for (const row of rows) {
       ? JSON.parse(row.images || "[]")
       : row.images;
   const image = images?.[0]?.url || row.image;
-  let localImage = "/favicon.svg";
+  let localImage = "/express-cctv-camera.jpg";
   if (image) {
     const url = new URL(image);
     if (url.hostname !== "cdn.zochil.shop")

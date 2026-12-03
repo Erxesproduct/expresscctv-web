@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 64" role="img" aria-labelledby="title">
-  <title id="title">Express CCTV</title>
-  <rect width="64" height="64" rx="14" fill="#ee292e"/>
-  <path d="M22 16h29l-3 8H29l-2 5h17l-3 8H24l-2 6h20l-3 8H10z" fill="#fff"/>
-  <g fill="#191c22" font-family="Arial,Helvetica,sans-serif" font-weight="800">
-    <text x="80" y="26" font-size="23" letter-spacing="2.3">EXPRESS</text>
-    <text x="80" y="55" font-size="29" letter-spacing="9.8">CCTV</text>
-  </g>
-</svg>

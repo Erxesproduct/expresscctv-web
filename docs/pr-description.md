@@ -4,6 +4,6 @@ Home features real discounted products with original prices verified against the
 
 QPay remains disabled; no order or receipt is fabricated and delivery fees remain unconfirmed until merchant configuration is supplied. No erxes admin configuration or import was performed. See `docs/manual-steps.md` for those tasks.
 
-The Express CCTV mark now has a complete three-bar E. Header and footer share one SVG wordmark through `BrandLogo`, with a fixed aspect ratio and matching favicon. Conflicting nested wordmark styles are removed. The logo refinement passes lint, typecheck, build, and targeted browser checks at 320px, 390px, and 1440px for loaded assets, preserved proportions, no overlap/overflow, and Home navigation.
+Header and footer use the original camera photograph published as the store's logo at expresscctv.mn, with a matching camera favicon. Both share `BrandLogo` and compact, aligned Express CCTV text. The invented E mark and SVG wordmark have been removed.
 
 Validation: lint, TypeScript, production build, three catalog checks, and 31 passing desktop/mobile browser checks covering About us discovery and refresh, removed header/news blocks, routes, direct product links, refresh/history, Home navigation, verified discounts, header size, cart, comparison, and checkout behavior. One mobile-only case is excluded on desktop. Vercel's direct deployments use the clean committed checkout because the account has no GitHub Login Connection.

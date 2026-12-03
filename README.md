@@ -4,6 +4,8 @@ Responsive Mongolian storefront built with React, TypeScript, Vite, Lucide icons
 
 Home (`/`), the catalog (`/products`), and product details (`/products/:id`) have separate pages. Category, sale, and search URLs support direct links, refresh, and browser history. The compact header includes a working Home link and category shortcuts. Home includes four verified discounted picks, a link to all five sale products, and announcement cards; original prices come from the old store, rather than invented markdowns. The former four-column benefits strip has been removed. Vercel rewrites support direct product links.
 
+About us (`/about`) is linked from the header, mobile menu, footer, and homepage history panel. The company's 2015 start is emphasized with a high-contrast date panel; the source website's 2023 expansion is described on the history page. The redundant news strip and header phone/advice block are removed. A charcoal-and-red hero and visible grid background replace the sparse pale presentation.
+
 ## Development
 
 ```sh

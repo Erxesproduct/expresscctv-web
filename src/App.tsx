@@ -6,6 +6,7 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
 import ProductPage from "./pages/ProductPage";
 import ProductCard from "./components/ProductCard";
 import {
@@ -118,7 +119,9 @@ export default function App() {
       ? detail.name + " — Express CCTV"
       : isCatalog
         ? "Бүтээгдэхүүн — Express CCTV"
-        : "Express CCTV — Тайван амьдралын технологи";
+        : location.pathname === "/about"
+          ? "Бидний тухай — Express CCTV"
+          : "Express CCTV — Тайван амьдралын технологи";
     if (location.hash)
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
@@ -301,13 +304,6 @@ export default function App() {
               <ArrowRight size={19} />
             </button>
           </form>
-          <a href="tel:69936006" className="header-contact">
-            <Headphones size={23} />
-            <span>
-              <small>Мэргэжлийн зөвлөгөө</small>
-              <strong>6993 6006</strong>
-            </span>
-          </a>
           <div className="header-actions">
             <button
               className="cart-trigger"
@@ -344,6 +340,17 @@ export default function App() {
           >
             Бүтээгдэхүүн
           </Link>
+          <Link
+            to="/about"
+            className={
+              location.pathname === "/about"
+                ? "nav-active about-link"
+                : "about-link"
+            }
+            aria-current={location.pathname === "/about" ? "page" : undefined}
+          >
+            Бидний тухай
+          </Link>
           <span className="nav-divider" />
           <Link className="product-shortcut" to="/products?category=282128">
             <Camera size={14} /> Хяналтын камер
@@ -372,6 +379,8 @@ export default function App() {
             onAdd={addToCart}
             onDetail={setDetail}
           />
+        ) : location.pathname === "/about" ? (
+          <AboutPage />
         ) : isCatalog ? (
           <section
             className="catalog-section container"
@@ -599,7 +608,7 @@ export default function App() {
           </div>
           <div className="footer-column">
             <h3>Тусламж, мэдээлэл</h3>
-            <a href="/#about">Бидний тухай</a>
+            <Link to="/about">Бидний тухай</Link>
             <a href="/#solutions">Хамгаалалтын шийдлүүд</a>
             <button onClick={() => setOverlay("policy")}>
               Хүргэлт, үйлчилгээний нөхцөл
@@ -884,9 +893,9 @@ export default function App() {
             <a href="/#solutions" onClick={() => setOverlay(null)}>
               Шийдлүүд <ArrowUpRight size={18} />
             </a>
-            <a href="/#about" onClick={() => setOverlay(null)}>
+            <Link to="/about" onClick={() => setOverlay(null)}>
               Бидний тухай <ArrowUpRight size={18} />
-            </a>
+            </Link>
             <a href="tel:69936006">
               6993 6006 <Phone size={18} />
             </a>

@@ -10,7 +10,8 @@ test("home focuses on verified discounts and announcements with a compact header
   await expect(page.locator(".catalog-tabs, .benefits, .benefit")).toHaveCount(
     0,
   );
-  await expect(page.locator(".home-broadcast")).toBeVisible();
+  await expect(page.locator(".home-broadcast")).toHaveCount(0);
+  await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "Мэдээ, зарлал." }),
   ).toBeVisible();
@@ -28,6 +29,36 @@ test("home focuses on verified discounts and announcements with a compact header
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test("About us is visible in the header and its history survives a direct refresh", async ({
+  page,
+}) => {
+  await page.goto("/products");
+  const about = page
+    .locator("header nav")
+    .getByRole("link", { name: "Бидний тухай", exact: true });
+  await expect(about).toBeInViewport();
+  await about.click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Бидний тухай",
+  );
+  await expect(page.locator(".company-year > strong")).toHaveText("2015");
+  await expect(page.locator(".history-grid article")).toHaveCount(2);
+  await page.reload();
+  await expect(page.locator(".company-year > strong")).toHaveText("2015");
+  await expect(page.locator('header a[href^="tel:"]')).toHaveCount(0);
+  await page
+    .locator("header nav")
+    .getByRole("link", { name: "Нүүр", exact: true })
+    .click();
+  await expect(page.locator(".about-number > strong")).toHaveText("2015");
+  await page
+    .locator(".about-copy")
+    .getByRole("link", { name: "Бидний тухай дэлгэрэнгүй" })
+    .click();
+  await expect(page).toHaveURL(/\/about$/);
 });
 
 test("header home and product shortcuts navigate between distinct pages", async ({

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
   ArrowUpRight,
   AudioLines,
   Megaphone,
@@ -9,21 +8,6 @@ import {
 } from "lucide-react";
 import type { Product } from "../types";
 import ProductCard from "./ProductCard";
-
-export function HomeBroadcast() {
-  return (
-    <div className="home-broadcast container">
-      <span>
-        <Megaphone size={15} />
-        <strong>EXPRESS МЭДЭЭ</strong>
-      </span>
-      <p>Камер, бичигч, 4G solar — хямдарсан сонголтуудыг нэг дор.</p>
-      <Link to="/products?sale=1">
-        Хямдрал үзэх <ArrowRight size={15} />
-      </Link>
-    </div>
-  );
-}
 
 export default function HomePromotions({
   products,

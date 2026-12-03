@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/products/:path*", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/products/:path*", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" }
+  ]
 }

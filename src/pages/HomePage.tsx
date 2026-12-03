@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,7 +16,7 @@ import {
   Store,
 } from "lucide-react";
 import catalog from "../data/catalog.json";
-import HomePromotions, { HomeBroadcast } from "../components/HomePromotions";
+import HomePromotions from "../components/HomePromotions";
 import type { Product } from "../types";
 const categoryIcons = [Camera, Zap, Fingerprint, Flame, Speaker];
 export default function HomePage({
@@ -40,7 +40,6 @@ export default function HomePage({
   }
   return (
     <div className="home-page">
-      <HomeBroadcast />{" "}
       <section className="hero container" aria-labelledby="hero-heading">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -257,10 +256,17 @@ export default function HomePage({
       </section>
       <section className="about-section container" id="about">
         <div className="about-number">
-          2015<span>ОНООС ХОЙШ</span>
+          <span className="about-stat-label">БИДНИЙ ТУРШЛАГА</span>
+          <strong>2015</strong>
+          <span>ОНООС ХОЙШ</span>
+          <p>
+            Хамгаалалтын технологи,
+            <br />
+            угсралт суурилуулалт.
+          </p>
         </div>
         <div className="about-copy">
-          <div className="eyebrow muted">ТЕХНОЛОГИОС ИЛҮҮ — ИТГЭЛЦЭЛ</div>
+          <div className="eyebrow muted">БИДНИЙ ТУХАЙ · EXPRESS CCTV</div>
           <h2>
             Бид таны тайван
             <br />
@@ -272,9 +278,9 @@ export default function HomePage({
             барилгын цахилгаан, холбооны ажлын туршлагаа таны хэрэгцээнд
             зориулна.
           </p>
-          <a className="text-button" href="tel:66166006">
-            Бидэнтэй ярилцах <ArrowUpRight size={18} />
-          </a>
+          <Link className="button dark" to="/about">
+            Бидний тухай дэлгэрэнгүй <ArrowUpRight size={18} />
+          </Link>
         </div>
         <div className="about-seal">
           <ShieldCheck size={48} strokeWidth={1} />

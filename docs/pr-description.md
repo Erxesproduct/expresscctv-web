@@ -1,0 +1,9 @@
+Express CCTV's storefront now has separate Home (`/`), catalog (`/products`), product-detail (`/products/:id`), and About us (`/about`) pages. Category, discount, and search links support direct access, refresh, and browser history. The compact header includes visible Home and About us links and product shortcuts; the phone/advice block has been removed.
+
+Home features real discounted products with original prices verified against the old store and announcement cards. The redundant EXPRESS МЭДЭЭ strip and four-column benefits strip are removed. A charcoal-and-red hero, a visible grid background, and a high-contrast “2015 оноос хойш” panel give the page more depth. About us expands the company history using the source website's 2015 and 2023 facts. All 64 catalog records, search/filter/sort, comparison, persisted cart, and checkout review remain available. Configurable products retain their real source variant selector.
+
+QPay remains disabled; no order or receipt is fabricated and delivery fees remain unconfirmed until merchant configuration is supplied. No erxes admin configuration or import was performed. See `docs/manual-steps.md` for those tasks.
+
+Header and footer use the original camera photograph published as the store's logo at expresscctv.mn, with a matching camera favicon. Both share `BrandLogo` and compact, aligned Express CCTV text. The invented E mark and SVG wordmark have been removed.
+
+Validation: lint, TypeScript, production build, three catalog checks, and 31 passing desktop/mobile browser checks covering About us discovery and refresh, removed header/news blocks, routes, direct product links, refresh/history, Home navigation, verified discounts, header size, cart, comparison, and checkout behavior. One mobile-only case is excluded on desktop. Vercel's direct deployments use the clean committed checkout because the account has no GitHub Login Connection.

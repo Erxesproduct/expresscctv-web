@@ -43,3 +43,14 @@ test("snapshot retains the source variant options and published out-of-stock rec
     319900,
   );
 });
+
+test("discounts retain verified source prices rather than invented markdowns", () => {
+  const discounted = catalog.products.filter(
+    (product) => product.originalPrice && product.originalPrice > product.price,
+  );
+  assert.equal(discounted.length, 5);
+  assert.equal(catalog.discountSource, "https://expresscctv.mn/saled-products");
+  const camera = discounted.find((product) => product.id === "795759");
+  assert.equal(camera.price, 249000);
+  assert.equal(camera.originalPrice, 269000);
+});

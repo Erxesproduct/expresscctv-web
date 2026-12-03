@@ -1,37 +1,38 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import ProductPage from "./pages/ProductPage";
+import ProductCard from "./components/ProductCard";
+import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Camera,
-  Check,
-  ChevronDown,
   ChevronRight,
   CircleCheck,
   Fingerprint,
-  Flame,
   GitCompareArrows,
   Headphones,
   House,
   Menu,
   Minus,
-  Package,
   Phone,
   Plus,
   Search,
   ShieldCheck,
   ShoppingBag,
   SlidersHorizontal,
-  Sparkles,
-  Speaker,
   Truck,
-  Wifi,
   X,
   Zap,
-  Building2,
-  Store,
   Mail,
   ExternalLink,
+  Percent,
 } from "lucide-react";
 import catalog from "./data/catalog.json";
 import Modal from "./components/Modal";
@@ -41,7 +42,6 @@ import type { CartLine, Product } from "./types";
 const products: Product[] = catalog.products;
 const money = (value: number) =>
   new Intl.NumberFormat("en-US").format(value) + " ₮";
-const categoryIcons = [Camera, Zap, Fingerprint, Flame, Speaker];
 const featuredIds = [
   "840098",
   "839764",
@@ -57,7 +57,6 @@ const featuredProducts = [...products].sort((a, b) => {
     bi = featuredIds.indexOf(b.id);
   return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
 });
-const hero = products.find((product) => product.id === "840098") || products[0];
 const brandNames = [
   ...new Set(products.map((product) => product.brand)),
 ].sort();
@@ -101,8 +100,35 @@ function readCart(): CartLine[] {
 }
 
 export default function App() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState(0);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const category = Number(params.get("category")) || 0;
+  const saleOnly = params.get("sale") === "1";
+  const isCatalog = /^\/products\/?$/.test(location.pathname);
+  const detail = products.find(
+    (product) => location.pathname === "/products/" + product.id,
+  );
+  const [query, setQuery] = useState(() => params.get("q") || "");
+  useEffect(() => {
+    setQuery(new URLSearchParams(location.search).get("q") || "");
+  }, [location.search]);
+  useEffect(() => {
+    document.title = detail
+      ? detail.name + " — Express CCTV"
+      : isCatalog
+        ? "Бүтээгдэхүүн — Express CCTV"
+        : "Express CCTV — Тайван амьдралын технологи";
+    if (location.hash)
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname, location.hash, detail, isCatalog]);
+  function setCategory(id: number) {
+    const next = new URLSearchParams(params);
+    if (id) next.set("category", String(id));
+    else next.delete("category");
+    setParams(next);
+  }
   const [brand, setBrand] = useState("");
   const [sort, setSort] = useState("featured");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -111,7 +137,6 @@ export default function App() {
   const [overlay, setOverlay] = useState<
     "cart" | "checkout" | "menu" | "compare" | "contact" | "policy" | null
   >(null);
-  const [detail, setDetail] = useState<Product | null>(null);
   const [cart, setCart] = useState<CartLine[]>(readCart);
   const [compare, setCompare] = useState<string[]>([]);
   const [toast, setToast] = useState("");
@@ -132,6 +157,10 @@ export default function App() {
     const result = featuredProducts.filter(
       (product) =>
         (!category || product.categoryIds.includes(category)) &&
+        (!saleOnly ||
+          Boolean(
+            product.originalPrice && product.originalPrice > product.price,
+          )) &&
         (!brand || product.brand === brand) &&
         (!availableOnly || product.available) &&
         (!normalized ||
@@ -144,7 +173,7 @@ export default function App() {
     if (sort === "name")
       result.sort((a, b) => a.name.localeCompare(b.name, "mn"));
     return result;
-  }, [query, category, brand, availableOnly, sort]);
+  }, [query, category, brand, availableOnly, sort, saleOnly]);
   const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0);
   const subtotal = cart.reduce(
     (sum, line) =>
@@ -154,14 +183,33 @@ export default function App() {
     0,
   );
   function browse(id = 0) {
-    setCategory(id);
+    setQuery("");
+    setBrand("");
+    setAvailableOnly(false);
+    setSort("featured");
     setVisible(8);
     setOverlay(null);
-    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+    navigate(id ? "/products?category=" + id : "/products");
+  }
+  function searchProducts() {
+    setVisible(8);
+    setOverlay(null);
+    navigate(
+      "/products" +
+        (query.trim() ? "?q=" + encodeURIComponent(query.trim()) : ""),
+    );
+  }
+  function setDetail(product: Product | null) {
+    setOverlay(null);
+    navigate(product ? "/products/" + product.id : "/products");
+  }
+  function goHome() {
+    setOverlay(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function reset() {
     setQuery("");
-    setCategory(0);
+    navigate("/products");
     setBrand("");
     setAvailableOnly(false);
     setSort("featured");
@@ -205,18 +253,14 @@ export default function App() {
 
   return (
     <>
-      <div className="announcement">
-        <span>
-          <ShieldCheck size={13} /> ТАЙВАН АМЬДРАЛЫН ТЕХНОЛОГИ
-        </span>
-        <span className="announcement-right">
-          2015 оноос таны итгэлт хамтрагч <span className="tiny-dot" />{" "}
-          <a href="tel:69936006">6993 6006</a>
-        </span>
-      </div>
       <header className="header">
         <div className="header-main container">
-          <a className="brand" href="#" aria-label="Express CCTV нүүр хуудас">
+          <Link
+            className="brand"
+            to="/"
+            onClick={goHome}
+            aria-label="Express CCTV нүүр хуудас"
+          >
             <img src="/favicon.svg" alt="" />
             <span>
               EXPRESS
@@ -224,13 +268,13 @@ export default function App() {
                 CCTV<span className="brand-dot">.</span>
               </span>
             </span>
-          </a>
+          </Link>
           <form
             className="search"
             role="search"
             onSubmit={(event) => {
               event.preventDefault();
-              browse(category);
+              searchProducts();
             }}
           >
             <Search size={19} />
@@ -283,544 +327,251 @@ export default function App() {
           </div>
         </div>
         <nav className="navigation container" aria-label="Үндсэн цэс">
-          <button className="all-categories" onClick={() => browse()}>
-            <Menu size={17} /> Бүх ангилал <ChevronDown size={15} />
-          </button>
-          <a className="nav-active" href="#catalog" onClick={() => reset()}>
-            Бүтээгдэхүүн
-          </a>
-          <a href="#solutions">Шийдлүүд</a>
-          <a href="#about">Бидний тухай</a>
-          <button onClick={() => setOverlay("contact")}>Холбоо барих</button>
-          <a
-            className="nav-project"
-            href="mailto:expresscctvs@gmail.com?subject=Төслийн%20үнийн%20санал"
+          <Link
+            to="/"
+            onClick={goHome}
+            className={
+              location.pathname === "/" ? "nav-active home-link" : "home-link"
+            }
+            aria-current={location.pathname === "/" ? "page" : undefined}
           >
-            <span className="tiny-dot" /> Төсөлд үнийн санал авах{" "}
-            <ArrowUpRight size={16} />
-          </a>
+            <House size={15} /> Нүүр
+          </Link>
+          <Link
+            to="/products"
+            className={isCatalog || detail ? "nav-active" : ""}
+            aria-current={isCatalog ? "page" : undefined}
+          >
+            Бүтээгдэхүүн
+          </Link>
+          <span className="nav-divider" />
+          <Link className="product-shortcut" to="/products?category=282128">
+            <Camera size={14} /> Хяналтын камер
+          </Link>
+          <Link className="product-shortcut" to="/products?category=282132">
+            <Zap size={14} /> Дагалдах хэрэгсэл
+          </Link>
+          <Link className="product-shortcut" to="/products?category=331384">
+            <Fingerprint size={14} /> Нэвтрэх систем
+          </Link>
+          <Link className="sale-shortcut" to="/products?sale=1">
+            <Percent size={14} /> Хямдрал
+          </Link>
+          <button className="nav-contact" onClick={() => setOverlay("contact")}>
+            Холбоо барих <ArrowUpRight size={14} />
+          </button>
         </nav>
       </header>
 
       <main>
-        <section className="hero container" aria-labelledby="hero-heading">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span /> АЮУЛГҮЙ ОРЧИН. АМАР ТАЙВАН АМЬДРАЛ.
-            </div>
-            <h1 id="hero-heading">
-              Хамгаалалт.
-              <br />
-              <span>Хязгааргүй.</span>
-            </h1>
-            <p>
-              Таны гэр, бизнес, үнэ цэнтэй бүхэнд.
-              <br />
-              Ухаалаг технологиор илүү тайван амьдралыг бүтээнэ.
-            </p>
-            <div className="hero-buttons">
-              <button className="button primary" onClick={() => browse()}>
-                Бүтээгдэхүүн үзэх <ArrowUpRight size={19} />
-              </button>
-              <a className="text-button" href="tel:69936006">
-                Зөвлөгөө авах <ArrowRight size={17} />
-              </a>
-            </div>
-            <div className="hero-proof">
-              <span className="proof-icon">
-                <ShieldCheck size={22} />
-              </span>
-              <span>
-                <strong>Технологи дэлхийгээс. Үйлчилгээ биднээс.</strong>
-                <small>Dahua · Hikvision · Seetong · TP-Link</small>
-              </span>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <div className="visual-top">
-              <span className="live-label">
-                <i /> SMART SECURITY
-              </span>
-              <span>EXPRESS / 01</span>
-            </div>
-            <span className="hero-watermark" aria-hidden="true">
-              4K
-            </span>
-            <img
-              className="hero-camera"
-              src={hero.image}
-              alt="Hikvision 8MP Smart Hybrid Light хяналтын камер"
-              fetchPriority="high"
-            />
-            <div className="camera-callout">
-              <span className="crosshair">+</span>
-              <span>
-                Өдөр ч. Шөнө ч.<strong>Бүхнийг тод хар.</strong>
-              </span>
-            </div>
-            <div className="spec-pill">
-              <span>
-                <Wifi size={16} /> IP CAMERA
-              </span>
-              <span>8MP</span>
-              <span>4K UHD</span>
-            </div>
-            <button className="hero-product" onClick={() => setDetail(hero)}>
-              <span>
-                <small>HIKVISION · SMART HYBRID LIGHT</small>
-                <strong>Нарийвчлал бүр үнэ цэнтэй.</strong>
-              </span>
-              <span className="circle-arrow">
-                <ArrowUpRight size={22} />
-              </span>
-            </button>
-            <span className="visual-corner corner-one" />
-            <span className="visual-corner corner-two" />
-          </div>
-        </section>
-
-        <div className="benefits container">
-          {[
-            {
-              icon: ShieldCheck,
-              title: "Дэлхийд танигдсан брэндүүд",
-              text: "Чанартай хамгаалалтын технологи",
-            },
-            {
-              icon: Truck,
-              title: "Шуурхай хүргэлт",
-              text: "Төлбөр баталгаажсанаас хойш 24–72 цаг",
-            },
-            {
-              icon: Headphones,
-              title: "Мэргэжлийн зөвлөгөө",
-              text: "Танд тохирох шийдлийг хамт олъё",
-            },
-            {
-              icon: Package,
-              title: "Нэгдсэн шийдэл",
-              text: "Тоног төхөөрөмжөөс суурилуулалт хүртэл",
-            },
-          ].map((item) => (
-            <div className="benefit" key={item.title}>
-              <item.icon size={25} strokeWidth={1.5} />
-              <span>
-                <strong>{item.title}</strong>
-                <small>{item.text}</small>
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <section
-          className="categories-section container"
-          aria-labelledby="categories-heading"
-        >
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow muted">ХАМГААЛАЛТЫН ЭКОСИСТЕМ</div>
-              <h2 id="categories-heading">Танд хэрэгтэй бүхнийг.</h2>
-            </div>
-            <button className="text-button" onClick={() => browse()}>
-              Бүх бүтээгдэхүүн <ArrowUpRight size={18} />
-            </button>
-          </div>
-          <div className="category-grid">
-            {catalog.categories.map((item, index) => {
-              const Icon = categoryIcons[index] || Camera;
-              return (
-                <button
-                  key={item.id}
-                  className={`category-card ${category === item.id ? "selected" : ""}`}
-                  onClick={() => browse(item.id)}
-                >
-                  <span className="category-number">0{index + 1}</span>
-                  <Icon className="category-icon" size={37} strokeWidth={1.3} />
-                  <span className="category-name">
-                    {item.name === "Туслах бүтээгдхүүн"
-                      ? "Дагалдах хэрэгсэл"
-                      : item.name}
-                    <ArrowUpRight size={17} />
-                  </span>
-                  <span className="category-description">
-                    {
-                      [
-                        "Гадна, дотор, IP камер",
-                        "Бичигч, switch, хадгалалт",
-                        "Ухаалаг хандалтын шийдэл",
-                        "Эрсдэлийг эрт илрүүлнэ",
-                        "Мэдээллийг хүн бүрд",
-                      ][index]
-                    }
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        <section
-          className="catalog-section container"
-          id="catalog"
-          aria-labelledby="catalog-heading"
-        >
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow muted">ӨӨРИЙН ШИЙДЛЭЭ ОЛООРОЙ</div>
-              <h2 id="catalog-heading">Ухаалаг сонголт эндээс.</h2>
-            </div>
-            <span className="collection-count">
-              {products.length} бүтээгдэхүүн <span className="tiny-dot" />
-            </span>
-          </div>
-          <div
-            className="catalog-tabs"
-            role="group"
-            aria-label="Бүтээгдэхүүний ангилал"
+        {location.pathname === "/" ? (
+          <HomePage
+            products={products}
+            compare={compare}
+            onCompare={toggleCompare}
+            onAdd={addToCart}
+            onDetail={setDetail}
+          />
+        ) : isCatalog ? (
+          <section
+            className="catalog-section container"
+            id="catalog"
+            aria-labelledby="catalog-heading"
           >
-            <button
-              className={category === 0 ? "active" : ""}
-              onClick={() => {
-                setCategory(0);
-                setVisible(8);
-              }}
+            <div className="catalog-breadcrumb">
+              <Link to="/">Нүүр</Link>
+              <ChevronRight size={12} />
+              <span>Бүтээгдэхүүн</span>
+            </div>
+            <div className="section-heading">
+              <div>
+                <div className="eyebrow muted">ӨӨРИЙН ШИЙДЛЭЭ ОЛООРОЙ</div>
+                <h1 id="catalog-heading">
+                  {saleOnly ? "Хямдарсан бүтээгдэхүүн" : "Бүтээгдэхүүн"}
+                </h1>
+                <p className="catalog-intro">
+                  Камер, тоног төхөөрөмж, хамгаалалтын шийдлээ нэг дороос.
+                </p>
+              </div>
+              <span className="collection-count">
+                {products.length} бүтээгдэхүүн <span className="tiny-dot" />
+              </span>
+            </div>
+            <div
+              className="catalog-tabs"
+              role="group"
+              aria-label="Бүтээгдэхүүний ангилал"
             >
-              Бүгд
-            </button>
-            {catalog.categories.map((item) => (
               <button
-                key={item.id}
-                className={category === item.id ? "active" : ""}
+                className={category === 0 ? "active" : ""}
                 onClick={() => {
-                  setCategory(item.id);
+                  setCategory(0);
                   setVisible(8);
                 }}
               >
-                {item.name === "Туслах бүтээгдхүүн"
-                  ? "Дагалдах хэрэгсэл"
-                  : item.name}
+                Бүгд
               </button>
-            ))}
-          </div>
-          <div className="catalog-toolbar">
-            <div className="filter-left">
-              <button
-                className={`filter-button ${filtersOpen ? "active" : ""}`}
-                onClick={() => setFiltersOpen(!filtersOpen)}
-                aria-expanded={filtersOpen}
-              >
-                <SlidersHorizontal size={16} /> Шүүлтүүр{" "}
-                {(brand || availableOnly) && <span className="filter-dot" />}
-              </button>
-              <span className="result-count" aria-live="polite">
-                {filtered.length} илэрц
-              </span>
-              {query && (
-                <span className="search-chip">
-                  “{query}”{" "}
-                  <button
-                    onClick={() => setQuery("")}
-                    aria-label="Хайлтыг арилгах"
-                  >
-                    <X size={13} />
-                  </button>
-                </span>
-              )}
-            </div>
-            <label className="sort-label">
-              Эрэмбэлэх{" "}
-              <select
-                value={sort}
-                aria-label="Эрэмбэлэх"
-                onChange={(event) => setSort(event.target.value)}
-              >
-                <option value="featured">Санал болгох</option>
-                <option value="price-asc">Үнэ: багаас их</option>
-                <option value="price-desc">Үнэ: ихээс бага</option>
-                <option value="name">Нэр: А–Я</option>
-              </select>
-            </label>
-          </div>
-          {filtersOpen && (
-            <div className="filter-panel">
-              <label>
-                Брэнд
-                <select
-                  aria-label="Брэнд"
-                  value={brand}
-                  onChange={(event) => {
-                    setBrand(event.target.value);
+              {catalog.categories.map((item) => (
+                <button
+                  key={item.id}
+                  className={category === item.id ? "active" : ""}
+                  onClick={() => {
+                    setCategory(item.id);
                     setVisible(8);
                   }}
                 >
-                  <option value="">Бүх брэнд</option>
-                  {brandNames.map((name) => (
-                    <option key={name}>{name}</option>
-                  ))}
-                </select>
-              </label>
-              <label className="checkbox-label">
-                <input
-                  type="checkbox"
-                  checked={availableOnly}
-                  onChange={(event) => {
-                    setAvailableOnly(event.target.checked);
-                    setVisible(8);
-                  }}
-                />{" "}
-                Зөвхөн бэлэн бүтээгдэхүүн
-              </label>
-              <button className="text-button" onClick={reset}>
-                Шүүлтүүр цэвэрлэх <X size={15} />
-              </button>
-            </div>
-          )}
-          {filtered.length ? (
-            <div className="product-grid">
-              {filtered.slice(0, visible).map((product) => (
-                <article className="product-card" key={product.id}>
-                  <div className="product-image-wrap">
-                    <span
-                      className={`product-badge ${!product.available ? "unavailable" : ""}`}
-                    >
-                      {!product.available
-                        ? "Дууссан"
-                        : product.featured
-                          ? "ОНЦЛОХ"
-                          : product.brand.includes("HIKVISION")
-                            ? "4K SERIES"
-                            : "EXPRESS SELECT"}
-                    </span>
-                    <button
-                      aria-label={`${product.name} харьцуулах`}
-                      aria-pressed={compare.includes(product.id)}
-                      className={`compare-toggle ${compare.includes(product.id) ? "selected" : ""}`}
-                      onClick={() => toggleCompare(product.id)}
-                    >
-                      {compare.includes(product.id) ? (
-                        <Check size={16} />
-                      ) : (
-                        <GitCompareArrows size={16} />
-                      )}
-                    </button>
-                    <button
-                      className="product-image-button"
-                      onClick={() => setDetail(product)}
-                      aria-label={`${product.name} дэлгэрэнгүй`}
-                    >
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        loading="lazy"
-                      />
-                      <span className="quick-view">
-                        Дэлгэрэнгүй <ArrowUpRight size={15} />
-                      </span>
-                    </button>
-                  </div>
-                  <div className="product-info">
-                    <span className="product-brand">{product.brand}</span>
-                    <button
-                      className="product-name"
-                      onClick={() => setDetail(product)}
-                    >
-                      {product.name}
-                    </button>
-                    <span className="product-category">
-                      {categoryLabel(product)}
-                    </span>
-                    <div className="product-bottom">
-                      <div>
-                        {isConfigurable(product) && (
-                          <small className="from-price">Эхлэх үнэ</small>
-                        )}
-                        <strong className="product-price">
-                          {money(product.price)}
-                        </strong>
-                      </div>
-                      <button
-                        className="add-button"
-                        disabled={!product.available}
-                        onClick={() => addToCart(product)}
-                        aria-label={`${product.name} ${isConfigurable(product) ? "тохиргоо үзэх" : "сагсанд нэмэх"}`}
-                      >
-                        {isConfigurable(product) ? (
-                          <ArrowUpRight size={20} />
-                        ) : (
-                          <Plus size={20} />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </article>
+                  {item.name === "Туслах бүтээгдхүүн"
+                    ? "Дагалдах хэрэгсэл"
+                    : item.name}
+                </button>
               ))}
             </div>
-          ) : (
-            <div className="empty-state">
-              <Search size={35} />
-              <h3>Тохирох бүтээгдэхүүн олдсонгүй</h3>
-              <p>Хайлтын үг эсвэл шүүлтүүрээ өөрчлөөд үзээрэй.</p>
-              <button className="button dark" onClick={reset}>
-                Бүх бүтээгдэхүүнийг үзэх
-              </button>
-            </div>
-          )}
-          {filtered.length > visible && (
-            <div className="load-more">
-              <button
-                className="button outline"
-                onClick={() => setVisible((value) => value + 8)}
-              >
-                Илүү олон бүтээгдэхүүн <ArrowDown size={17} />
-              </button>
-              <small>
-                {Math.min(visible, filtered.length)} / {filtered.length}{" "}
-                бүтээгдэхүүн
-              </small>
-            </div>
-          )}
-        </section>
-
-        <section
-          className="solution-section container"
-          id="solutions"
-          aria-labelledby="solutions-heading"
-        >
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow muted">ОРОН ЗАЙ БҮРД ТОХИРОХ ШИЙДЭЛ</div>
-              <h2 id="solutions-heading">
-                Таны орон зай.
-                <br />
-                Таны хамгаалалт.
-              </h2>
-            </div>
-            <p className="section-description">
-              Жижиг орон зайгаас томоохон төсөл хүртэл.
-              <br />
-              Хэрэгцээнд тань нийцсэн шийдлийг хамтдаа бүтээе.
-            </p>
-          </div>
-          <div className="solution-grid">
-            {[
-              {
-                icon: House,
-                title: "Гэр бүлдээ амар тайван.",
-                label: "ГЭР, ОРОН СУУЦ",
-                image: "/assets/solution-home.jpg",
-                text: "Хаанаас ч гэрээ хянах ухаалаг шийдэл",
-              },
-              {
-                icon: Store,
-                title: "Бизнесээ итгэлтэй удирд.",
-                label: "ДЭЛГҮҮР, ҮЙЛЧИЛГЭЭ",
-                image: "/assets/solution-store.jpg",
-                text: "Өдөр тутмын үйл ажиллагаагаа хяналтдаа",
-              },
-              {
-                icon: Building2,
-                title: "Том төсөлд цогц шийдэл.",
-                label: "ОФФИС, БАЙГУУЛЛАГА",
-                image: "/assets/solution-office.jpg",
-                text: "Нэвтрэх системээс нэгдсэн хамгаалалт хүртэл",
-              },
-            ].map((item) => (
-              <a
-                className="solution-card"
-                key={item.label}
-                href={`mailto:expresscctvs@gmail.com?subject=${encodeURIComponent(item.label + " — зөвлөгөө авах")}`}
-              >
-                <img src={item.image} alt="" loading="lazy" />
-                <div className="solution-overlay" />
-                <span className="solution-label">
-                  <item.icon size={16} />
-                  {item.label}
+            {saleOnly && (
+              <div className="sale-filter-banner">
+                <span>Хямдарсан үнэтэй {filtered.length} бүтээгдэхүүн</span>
+                <button onClick={reset}>
+                  Бүх бүтээгдэхүүн <X size={14} />
+                </button>
+              </div>
+            )}
+            <div className="catalog-toolbar">
+              <div className="filter-left">
+                <button
+                  className={`filter-button ${filtersOpen ? "active" : ""}`}
+                  onClick={() => setFiltersOpen(!filtersOpen)}
+                  aria-expanded={filtersOpen}
+                >
+                  <SlidersHorizontal size={16} /> Шүүлтүүр{" "}
+                  {(brand || availableOnly) && <span className="filter-dot" />}
+                </button>
+                <span className="result-count" aria-live="polite">
+                  {filtered.length} илэрц
                 </span>
-                <div className="solution-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  <span className="solution-action">
-                    Шийдэл авах <ArrowUpRight size={18} />
+                {query && (
+                  <span className="search-chip">
+                    “{query}”{" "}
+                    <button
+                      onClick={() => setQuery("")}
+                      aria-label="Хайлтыг арилгах"
+                    >
+                      <X size={13} />
+                    </button>
                   </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section
-          className="brand-strip container"
-          aria-label="Бүтээгдэхүүний брэндүүд"
-        >
-          <span>
-            ДЭЛХИЙН ТЕХНОЛОГИ.
-            <br />
-            <strong>ТАНЫ ДЭРГЭД.</strong>
-          </span>
-          <span className="partner dahua">
-            dahua<small>TECHNOLOGY</small>
-          </span>
-          <span className="partner hikvision">HIKVISION</span>
-          <span className="partner seetong">SEETONG</span>
-          <span className="partner tplink">
-            tp-link<span>®</span>
-          </span>
-          <span className="partner seagate">
-            Seagate<span>®</span>
-          </span>
-        </section>
-
-        <section className="about-section container" id="about">
-          <div className="about-number">
-            2015<span>ОНООС ХОЙШ</span>
-          </div>
-          <div className="about-copy">
-            <div className="eyebrow muted">ТЕХНОЛОГИОС ИЛҮҮ — ИТГЭЛЦЭЛ</div>
-            <h2>
-              Бид таны тайван
-              <br />
-              амьдралын төлөө.
-            </h2>
-            <p>
-              Хяналтын камер, холбоо дохиолол, угсралт суурилуулалтын чиглэлээр
-              2015 оноос ажиллаж байна. Хот, хөдөө орон нутгийн камержуулалт,
-              барилгын цахилгаан, холбооны ажлын туршлагаа таны хэрэгцээнд
-              зориулна.
-            </p>
-            <a className="text-button" href="tel:66166006">
-              Бидэнтэй ярилцах <ArrowUpRight size={18} />
-            </a>
-          </div>
-          <div className="about-seal">
-            <ShieldCheck size={48} strokeWidth={1} />
-            <span>EXPRESS CCTV</span>
-            <strong>
-              Таны итгэл.
-              <br />
-              Бидний хариуцлага.
-            </strong>
-          </div>
-        </section>
-
-        <section className="consultation container">
-          <div className="consultation-icon">
-            <Sparkles size={30} />
-          </div>
-          <div>
-            <span className="eyebrow">ЗӨВ СОНГОЛТ ЗӨВЛӨГӨӨНӨӨС ЭХЭЛНЭ</span>
-            <h2>Хаанаас эхлэхээ мэдэхгүй байна уу?</h2>
-            <p>Хэрэгцээгээ хэлээрэй. Бид тохирох шийдлийг санал болгоё.</p>
-          </div>
-          <a className="button white" href="tel:69936006">
-            <Phone size={18} /> 6993 6006 <ArrowUpRight size={18} />
-          </a>
-        </section>
+                )}
+              </div>
+              <label className="sort-label">
+                Эрэмбэлэх{" "}
+                <select
+                  value={sort}
+                  aria-label="Эрэмбэлэх"
+                  onChange={(event) => setSort(event.target.value)}
+                >
+                  <option value="featured">Санал болгох</option>
+                  <option value="price-asc">Үнэ: багаас их</option>
+                  <option value="price-desc">Үнэ: ихээс бага</option>
+                  <option value="name">Нэр: А–Я</option>
+                </select>
+              </label>
+            </div>
+            {filtersOpen && (
+              <div className="filter-panel">
+                <label>
+                  Брэнд
+                  <select
+                    aria-label="Брэнд"
+                    value={brand}
+                    onChange={(event) => {
+                      setBrand(event.target.value);
+                      setVisible(8);
+                    }}
+                  >
+                    <option value="">Бүх брэнд</option>
+                    {brandNames.map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="checkbox-label">
+                  <input
+                    type="checkbox"
+                    checked={availableOnly}
+                    onChange={(event) => {
+                      setAvailableOnly(event.target.checked);
+                      setVisible(8);
+                    }}
+                  />{" "}
+                  Зөвхөн бэлэн бүтээгдэхүүн
+                </label>
+                <button className="text-button" onClick={reset}>
+                  Шүүлтүүр цэвэрлэх <X size={15} />
+                </button>
+              </div>
+            )}
+            {filtered.length ? (
+              <div className="product-grid">
+                {filtered.slice(0, visible).map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    compared={compare.includes(product.id)}
+                    onCompare={toggleCompare}
+                    onAdd={addToCart}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="empty-state">
+                <Search size={35} />
+                <h3>Тохирох бүтээгдэхүүн олдсонгүй</h3>
+                <p>Хайлтын үг эсвэл шүүлтүүрээ өөрчлөөд үзээрэй.</p>
+                <button className="button dark" onClick={reset}>
+                  Бүх бүтээгдэхүүнийг үзэх
+                </button>
+              </div>
+            )}
+            {filtered.length > visible && (
+              <div className="load-more">
+                <button
+                  className="button outline"
+                  onClick={() => setVisible((value) => value + 8)}
+                >
+                  Илүү олон бүтээгдэхүүн <ArrowDown size={17} />
+                </button>
+                <small>
+                  {Math.min(visible, filtered.length)} / {filtered.length}{" "}
+                  бүтээгдэхүүн
+                </small>
+              </div>
+            )}
+          </section>
+        ) : detail ? (
+          <section className="product-page container">
+            <div className="catalog-breadcrumb">
+              <Link to="/">Нүүр</Link>
+              <ChevronRight size={12} />
+              <Link to="/products">Бүтээгдэхүүн</Link>
+              <ChevronRight size={12} />
+              <span>{detail.id}</span>
+            </div>
+            <ProductPage detail={detail} onAdd={addToCart} />
+            <Link className="text-button back-to-products" to="/products">
+              Бүх бүтээгдэхүүн рүү <ArrowRight size={16} />
+            </Link>
+          </section>
+        ) : (
+          <section className="empty-state">
+            <h1>Бүтээгдэхүүн олдсонгүй</h1>
+            <Link className="button primary" to="/products">
+              Бүх бүтээгдэхүүн үзэх
+            </Link>
+          </section>
+        )}
       </main>
 
       <footer>
         <div className="footer-main container">
           <div className="footer-brand">
-            <a href="#" className="brand">
+            <a href="/" className="brand">
               <img src="/favicon.svg" alt="" />
               <span>
                 EXPRESS
@@ -848,8 +599,8 @@ export default function App() {
           </div>
           <div className="footer-column">
             <h3>Тусламж, мэдээлэл</h3>
-            <a href="#about">Бидний тухай</a>
-            <a href="#solutions">Хамгаалалтын шийдлүүд</a>
+            <a href="/#about">Бидний тухай</a>
+            <a href="/#solutions">Хамгаалалтын шийдлүүд</a>
             <button onClick={() => setOverlay("policy")}>
               Хүргэлт, үйлчилгээний нөхцөл
             </button>
@@ -901,78 +652,6 @@ export default function App() {
           <CircleCheck size={19} />
           {toast}
         </div>
-      )}
-
-      {detail && (
-        <Modal
-          title="Бүтээгдэхүүний дэлгэрэнгүй"
-          onClose={() => setDetail(null)}
-        >
-          <div className="product-detail">
-            <div className="detail-image">
-              <img src={detail.image} alt={detail.name} />
-            </div>
-            <div>
-              <span className="eyebrow muted">{detail.brand}</span>
-              <h3>{detail.name}</h3>
-              <span className="detail-id">Барааны код: {detail.id}</span>
-              <p className="detail-price">
-                {money(detail.price)}
-                {isConfigurable(detail) && <small>эхлэх үнэ</small>}
-              </p>
-              <p className="detail-availability">
-                <span
-                  className={detail.available ? "stock-dot" : "stock-dot out"}
-                />
-                {detail.available
-                  ? "Нийтэлсэн мэдээллээр бэлэн"
-                  : "Нийтэлсэн мэдээллээр дууссан"}
-              </p>
-              {detail.description && <p>{detail.description}</p>}
-              {detail.options.length > 0 && (
-                <div className="detail-options">
-                  {detail.options.map((option) => (
-                    <div key={option.title}>
-                      <strong>{option.title}</strong>
-                      <span>{option.values.join(" · ")}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {isConfigurable(detail) ? (
-                <>
-                  <p className="fine-print">
-                    Сонголтоос хамаарч үнэ өөрчлөгдөнө. Тохирох хувилбар, эцсийн
-                    үнийг эх сайтаас шалгана уу.
-                  </p>
-                  <a
-                    className="button primary"
-                    href={detail.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Хувилбар, үнэ шалгах <ExternalLink size={16} />
-                  </a>
-                </>
-              ) : (
-                <button
-                  className="button primary"
-                  disabled={!detail.available}
-                  onClick={() => addToCart(detail)}
-                >
-                  <ShoppingBag size={17} /> Сагсанд нэмэх
-                </button>
-              )}
-              <p className="fine-print">
-                Үнэ, үлдэгдэл нь expresscctv.mn сайтын нийтэлсэн мэдээлэл.
-                Худалдан авахаас өмнө баталгаажуулна уу.
-              </p>
-              <a className="text-button" href="tel:69936006">
-                <Phone size={16} /> Мэргэжлийн зөвлөгөө авах
-              </a>
-            </div>
-          </div>
-        </Modal>
       )}
 
       {overlay === "cart" && (
@@ -1182,6 +861,17 @@ export default function App() {
       {overlay === "menu" && (
         <Modal title="Цэс" drawer onClose={() => setOverlay(null)}>
           <div className="mobile-navigation">
+            <button
+              onClick={() => {
+                goHome();
+                navigate("/");
+              }}
+            >
+              Нүүр <House size={18} />
+            </button>
+            <Link to="/products?sale=1" onClick={() => setOverlay(null)}>
+              Хямдрал <Percent size={18} />
+            </Link>
             <button onClick={() => browse()}>
               Бүх бүтээгдэхүүн <ChevronRight size={18} />
             </button>
@@ -1191,10 +881,10 @@ export default function App() {
                 <ChevronRight size={18} />
               </button>
             ))}
-            <a href="#solutions" onClick={() => setOverlay(null)}>
+            <a href="/#solutions" onClick={() => setOverlay(null)}>
               Шийдлүүд <ArrowUpRight size={18} />
             </a>
-            <a href="#about" onClick={() => setOverlay(null)}>
+            <a href="/#about" onClick={() => setOverlay(null)}>
               Бидний тухай <ArrowUpRight size={18} />
             </a>
             <a href="tel:69936006">

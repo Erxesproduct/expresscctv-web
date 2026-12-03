@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/products");
 });
 
 test("responsive storefront loads images without overflow or console errors", async ({
@@ -10,7 +10,7 @@ test("responsive storefront loads images without overflow or console errors", as
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Хамгаалалт.Хязгааргүй.",
+    "Бүтээгдэхүүн",
   );
   await expect(page.locator(".product-card")).toHaveCount(8);
   await page.locator("#catalog").scrollIntoViewIfNeeded();
@@ -108,15 +108,16 @@ test("configurable products require their real source variant selector", async (
     .nth(1)
     .getByRole("button", { name: /тохиргоо үзэх/ })
     .click();
-  const detail = page.getByRole("dialog");
+  await expect(page).toHaveURL(/\/products\/839764$/);
+  const detail = page.locator(".product-page");
   await expect(
     detail.getByRole("link", { name: "Хувилбар, үнэ шалгах" }),
   ).toHaveAttribute("href", "https://expresscctv.mn/products/282128/839764");
   await expect(
     detail.getByRole("button", { name: "Сагсанд нэмэх", exact: true }),
   ).toHaveCount(0);
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/products$/);
 });
 
 test("comparison shows selected products and can be cleared", async ({

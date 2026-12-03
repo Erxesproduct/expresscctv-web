@@ -2,6 +2,8 @@
 
 Responsive Mongolian storefront built with React, TypeScript, Vite, Lucide icons, and locally bundled Manrope fonts. Search, category/brand filtering, price sorting, product details, comparison, and a persisted cart work without a backend.
 
+Home (`/`), the catalog (`/products`), and product details (`/products/:id`) have separate pages. Category, sale, and search URLs support direct links, refresh, and browser history. The compact header includes a working Home link and category shortcuts. Home includes four verified discounted picks, a link to all five sale products, and announcement cards; original prices come from the old store, rather than invented markdowns. The former four-column benefits strip has been removed. Vercel rewrites support direct product links.
+
 ## Development
 
 ```sh

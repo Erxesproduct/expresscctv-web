@@ -710,7 +710,8 @@
       "available": true,
       "options": [],
       "sourceUrl": "https://expresscctv.mn/products/282128/795759",
-      "description": "8MP IP Power over Ethernet (PoE) outdoor security surveillance bullet camera"
+      "description": "8MP IP Power over Ethernet (PoE) outdoor security surveillance bullet camera",
+      "originalPrice": 269000
     },
     {
       "id": "795634",
@@ -785,7 +786,8 @@
       "available": true,
       "options": [],
       "sourceUrl": "https://expresscctv.mn/products/282130/792073",
-      "description": "16 Сувгийн бичигч Seetong NVR 4.0"
+      "description": "16 Сувгийн бичигч Seetong NVR 4.0",
+      "originalPrice": 219000
     },
     {
       "id": "792067",
@@ -915,7 +917,8 @@
       "available": true,
       "options": [],
       "sourceUrl": "https://expresscctv.mn/products/282131/791375",
-      "description": "The Dahua DHI-NVR5864-EI is a professional-grade 64-channel Network Video Recorder (NVR) from the WizSense series, designed for large-scale surveillance systems using advanced AI features."
+      "description": "The Dahua DHI-NVR5864-EI is a professional-grade 64-channel Network Video Recorder (NVR) from the WizSense series, designed for large-scale surveillance systems using advanced AI features.",
+      "originalPrice": 3699000
     },
     {
       "id": "791363",
@@ -928,7 +931,8 @@
       "available": true,
       "options": [],
       "sourceUrl": "https://expresscctv.mn/products/282130/791363",
-      "description": "The Dahua DHI-NVR5832-EI is a high-performance, 32-channel network video recorder (NVR) from the WizSense series, designed for large-scale surveillance systems with advanced artificial intelligence (AI) functions."
+      "description": "The Dahua DHI-NVR5832-EI is a high-performance, 32-channel network video recorder (NVR) from the WizSense series, designed for large-scale surveillance systems with advanced artificial intelligence (AI) functions.",
+      "originalPrice": 2399000
     },
     {
       "id": "791352",
@@ -1024,7 +1028,8 @@
         }
       ],
       "sourceUrl": "https://expresscctv.mn/products/282756/791062",
-      "description": "4G Solar powered camera test"
+      "description": "4G Solar powered camera test",
+      "originalPrice": 219000
     },
     {
       "id": "785242",
@@ -1164,5 +1169,7 @@
       "sourceUrl": "https://expresscctv.mn/products/282129/785236",
       "description": "The Dahua DH-IPC-HDW3541EM-S-S2 is a 5MP WizSense IR Fixed-focal Eyeball Network Camera featuring AI-powered detection for humans and vehicles, a built-in microphone, and a rugged IP67-rated enclosure."
     }
-  ]
+  ],
+  "discountSource": "https://expresscctv.mn/saled-products",
+  "discountCapturedAt": "2026-12-03T04:52:38.920Z"
 }

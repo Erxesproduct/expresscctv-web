@@ -2,6 +2,7 @@ export interface Product {
   id: string;
   name: string;
   price: number;
+  originalPrice?: number | null;
   categoryIds: number[];
   brand: string;
   image: string;

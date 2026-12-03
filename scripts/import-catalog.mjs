@@ -59,6 +59,8 @@ for (const row of rows) {
     id: String(row.id),
     name: row.name.trim(),
     price,
+    originalPrice:
+      row.sale_price && Number(row.price) > price ? Number(row.price) : null,
     categoryIds: row.category_ids || row.categories || [row.category_id],
     brand: brands.get(row.brand_id) || "Express CCTV",
     image: localImage,
@@ -79,9 +81,12 @@ function category(item) {
     children: (item.children || []).map(category),
   };
 }
+const capturedAt = new Date().toISOString();
 const catalog = {
   source: `${origin}/products`,
-  capturedAt: new Date().toISOString(),
+  capturedAt,
+  discountSource: `${origin}/saled-products`,
+  discountCapturedAt: capturedAt,
   approval: "public-site-snapshot-awaiting-owner-review",
   currency: "MNT",
   count: products.length,
